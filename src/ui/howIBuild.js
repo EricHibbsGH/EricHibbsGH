@@ -14,13 +14,15 @@ import { el, svgEl } from './dom.js';
 
 const reduceMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
 
+const TOUCH = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
+
 export function renderHowIBuild(data) {
   const tabs = [
-    { id: 'loop', label: 'The loop', render: () => renderLoop(data.loop) },
-    { id: 'principles', label: 'Principles in practice', render: () => renderPrinciples(data) },
-    { id: 'case', label: 'Case study: this gallery', render: () => renderCaseStudy(data.caseStudy) },
-    { id: 'lab', label: 'Try it', render: () => renderLab() },
-    { id: 'arch', label: 'Under the hood', render: () => renderArchitecture(data.architecture) },
+    { id: 'loop', label: 'The loop', short: 'Loop', render: () => renderLoop(data.loop) },
+    { id: 'principles', label: 'Principles in practice', short: 'Principles', render: () => renderPrinciples(data) },
+    { id: 'case', label: 'Case study: this gallery', short: 'Case study', render: () => renderCaseStudy(data.caseStudy) },
+    { id: 'lab', label: 'Try it', short: 'Try it', render: () => renderLab() },
+    { id: 'arch', label: 'Under the hood', short: 'Code', render: () => renderArchitecture(data.architecture) },
   ];
 
   const panel = el('div', { class: 'hib-panel', role: 'tabpanel', id: 'hib-panel' });
@@ -41,7 +43,8 @@ export function renderHowIBuild(data) {
         onclick: () => select(t.id),
       },
       el('span', { class: 'hib-tab-num', 'aria-hidden': 'true' }, String(i + 1).padStart(2, '0')),
-      t.label,
+      el('span', { class: 'hib-tab-full' }, t.label),
+      el('span', { class: 'hib-tab-short' }, t.short),
     ),
   );
 
@@ -59,6 +62,9 @@ export function renderHowIBuild(data) {
     const out = tabs.find((t) => t.id === id).render();
     panel.setAttribute('aria-labelledby', `hib-tab-${id}`);
     panel.replaceChildren(out.node);
+    // Phones scroll the whole body; a new tab should start at its top.
+    const body = panel.closest('.modal-body');
+    if (body) body.scrollTop = 0;
     cleanup = out.cleanup ?? null;
     panel.classList.remove('is-entering');
     void panel.offsetWidth;
@@ -221,7 +227,7 @@ function renderLoop(stages) {
   const node = el(
     'div',
     { class: 'hib-loop' },
-    el('div', { class: 'hib-ring-wrap' }, svg, controls, el('p', { class: 'hib-hint' }, 'Click a stage, or use the arrow keys.')),
+    el('div', { class: 'hib-ring-wrap' }, svg, controls, el('p', { class: 'hib-hint' }, TOUCH ? 'Tap a stage, or press Play tour.' : 'Click a stage, or use the arrow keys.')),
     detail,
   );
   // Hovering the details pauses the tour so people can read.
@@ -299,7 +305,7 @@ function renderPrinciples({ principles, projectsCols, matrix }) {
     el(
       'div',
       { class: 'hib-matrix-wrap' },
-      el('p', { class: 'hib-hint' }, 'Each dot is a place I applied that principle. Click a dot for the example; click a project to highlight its column.'),
+      el('p', { class: 'hib-hint' }, TOUCH ? 'Each dot is a place I applied that principle. Tap a dot for the example; swipe the table for more projects.' : 'Each dot is a place I applied that principle. Click a dot for the example; click a project to highlight its column.'),
       el('div', { class: 'hib-table-scroll' }, table),
     ),
     detail,
@@ -373,7 +379,7 @@ function renderCaseStudy({ intro, steps }) {
     el('p', { class: 'lede' }, intro),
     el('div', { class: 'hib-stepper' }, progress, el('div', { class: 'hib-step-pills' }, pills)),
     card,
-    el('div', { class: 'hib-case-nav' }, prev, el('span', { class: 'hib-hint' }, 'Arrow keys also work'), next),
+    el('div', { class: 'hib-case-nav' }, prev, el('span', { class: 'hib-hint' }, TOUCH ? '' : 'Arrow keys also work'), next),
   );
   go(0);
   return { node };
@@ -636,7 +642,7 @@ function controlMappingLab() {
     ctx.textBaseline = 'alphabetic';
     ctx.font = '13px Georgia, serif';
     if (!running && !done) {
-      const msg = document.activeElement === canvas ? 'Press an arrow key to start the clock' : 'Click here, then press an arrow key to start';
+      const msg = TOUCH ? 'Press an arrow below to start the clock' : document.activeElement === canvas ? 'Press an arrow key to start the clock' : 'Click here, then press an arrow key to start';
       ctx.fillStyle = 'rgba(0,0,0,0.6)';
       ctx.fillRect(W / 2 - 170, H / 2 + 26, 340, 34);
       ctx.fillStyle = '#fff';
@@ -912,7 +918,7 @@ function renderArchitecture({ intro, nodes, edges }) {
   const node = el(
     'div',
     { class: 'hib-arch' },
-    el('p', { class: 'lede' }, intro),
+    el('p', { class: 'lede' }, TOUCH ? intro.replace('Click a part', 'Tap a part') + ' Swipe the diagram to see all of it.' : intro),
     el(
       'div',
       { class: 'sd-diagram-wrap' },

@@ -4266,30 +4266,190 @@ kbd {
   max-height: 110px;
 }
 
-/* Phones: the tabs stack and the panel may scroll inside itself. */
+/* Short tab labels are for phones only. */
+.hib-tab-short {
+  display: none;
+}
+
+/* Phones: the fixed, no-scroll window can't fit, so the whole body scrolls
+   as one page with the tabs pinned on top, and every tab flows naturally. */
 @media (max-width: 760px) {
   .modal.modal--system {
     height: 94dvh;
   }
-  .hib-panel {
+  .modal--system .modal-body {
+    display: block;
     overflow-y: auto;
     overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    padding: 12px 16px 20px;
+  }
+  .hib {
+    display: block;
+  }
+  .hib-head .lede {
+    font-size: 0.88rem;
+    line-height: 1.5;
+  }
+
+  /* Tabs: five short labels in one pinned row of equal segments. */
+  .hib-tabs {
+    position: sticky;
+    top: -12px;
+    z-index: 3;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0;
+    margin: 10px -16px 0;
+    padding: 0 8px;
+    overflow: visible;
+    background: #fff;
+  }
+  .hib-tab {
+    justify-content: center;
+    min-width: 0;
+    min-height: 44px;
+    padding: 8px 2px;
+    font-size: 0.8rem;
+  }
+  .hib-tab[aria-selected='true']::after {
+    left: 6px;
+    right: 6px;
+  }
+  .hib-tab-full {
+    display: none;
+  }
+  .hib-tab-short {
+    display: inline;
+  }
+
+  .hib-panel {
+    display: block;
+    overflow: visible;
+    padding-top: 14px;
+  }
+  .hib-panel > * {
+    min-height: 0;
   }
   .hib-loop,
   .hib-principles,
   .hib-arch .sd-diagram-wrap,
   .hib-lab {
+    display: grid;
     grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .hib-loop .hib-detail,
+  .hib-principles .hib-detail,
+  .hib-arch .hib-detail,
+  .hib-matrix-wrap,
+  .hib-case .hib-case-card {
+    overflow: visible;
+  }
+
+  /* 1. The loop: a full ring, its controls, then the stage card. */
+  .hib-ring-wrap {
+    gap: 10px;
   }
   .hib-ring {
-    max-height: 260px;
+    flex: none;
+    width: min(100%, 300px);
+    height: auto;
+    aspect-ratio: 1;
+    max-height: none;
   }
+  .hib-loop-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+  .hib-loop-controls .btn {
+    min-height: 44px;
+  }
+  .hib-ring-wrap .hib-hint {
+    text-align: center;
+  }
+  .hib-loop .hib-principle {
+    margin-top: 12px;
+  }
+
+  /* 2. Principles: the matrix swipes sideways, its first column stays put. */
+  .hib-table-scroll {
+    overflow-x: auto;
+    overflow-y: visible;
+    overscroll-behavior-x: contain;
+    margin: 0 -16px;
+    padding: 0 16px;
+  }
+  .hib-matrix th.hib-row-head,
+  .hib-matrix .hib-corner {
+    position: sticky;
+    left: -16px;
+    z-index: 1;
+    background: #fff;
+  }
+  .hib-row-name {
+    white-space: normal;
+  }
+
+  /* 3. Case study: the iteration pills share the row instead of overflowing. */
+  .hib-step-pills {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+  .hib-step-pill {
+    min-width: 0;
+  }
+  .hib-step-num {
+    width: 34px;
+    height: 34px;
+  }
+  .hib-case-flow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hib-case-nav {
+    margin-top: 4px;
+  }
+  .hib-case-nav .btn {
+    min-height: 44px;
+  }
+
+  /* 4. Try it: each test is a full-width card. */
   .hib-arena-row {
     flex: none;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+  }
+  .hib-arena-row .hib-canvas {
+    width: 100%;
+    max-height: none;
+  }
+  .hib-pad {
+    grid-template-columns: repeat(3, 52px);
+    grid-template-rows: repeat(2, 52px);
+    gap: 6px;
   }
   .hib-fitts-arena {
     flex: none;
-    height: 220px;
+    height: 240px;
+  }
+  .hib-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* 5. Under the hood: the wide diagram swipes sideways at a readable size. */
+  .hib-arch .sd-diagram {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+  }
+  .hib-arch .sd-svg {
+    flex: none;
+    width: 640px;
+    max-width: none;
+    height: auto;
   }
 }
 
