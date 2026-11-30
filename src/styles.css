@@ -4451,3 +4451,46 @@ kbd {
     width: auto;
   }
 }
+
+/* Touch: the painting prompt is an action button on the thumb row, between
+   the joystick and Jump, instead of floating over the figure. */
+.is-touch .hud-prompt {
+  /* Centered in the gap between the joystick and Jump, not the screen. */
+  left: calc(50% + (var(--pad-x, 20px) + var(--stick, 120px) - var(--pad-r, 20px) - 68px) / 2);
+  bottom: calc(var(--pad-b, max(20px, env(safe-area-inset-bottom))) + (var(--stick, 120px) - 54px) / 2);
+  height: 54px;
+  max-width: calc(100vw - var(--stick, 120px) - 68px - var(--pad-x, 20px) - var(--pad-r, 20px) - 24px);
+  padding: 0 18px;
+  justify-content: center;
+  border: 0;
+  border-radius: 999px;
+  background: var(--hud-accent);
+  color: #fff;
+  font-size: 0.92rem;
+  white-space: nowrap;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+.is-touch .hud-prompt::before,
+.is-touch .hud-prompt-tap,
+.is-touch .hud-prompt kbd {
+  display: none !important;
+}
+.is-touch .hud-prompt:active {
+  background: var(--hud-accent-hover);
+}
+/* Compact phones: tighter pill, still on the thumb row. */
+@media (max-width: 374px) {
+  .is-touch .hud-prompt {
+    padding: 0 12px;
+    font-size: 0.84rem;
+    max-width: calc(100vw - var(--stick, 120px) - 68px - var(--pad-x, 20px) - var(--pad-r, 20px) - 12px);
+  }
+}
+/* Too narrow for the gap: sit just above the thumb row instead. */
+@media (max-width: 339px) {
+  .is-touch .hud-prompt {
+    left: 50%;
+    bottom: calc(var(--pad-b, max(20px, env(safe-area-inset-bottom))) + var(--stick, 120px) + 14px);
+    max-width: calc(100vw - 32px);
+  }
+}
