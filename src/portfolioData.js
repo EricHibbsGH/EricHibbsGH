@@ -125,9 +125,9 @@ export const resume = {
       end: 'Nov 2026',
       place: 'Atlanta, GA',
       bullets: [
-        'Built an app that finds SWAP and consolidation opportunities, helping Acuity save millions of dollars a year.',
-        'Prototyped and tested multiple agentic AI systems, each built as a full-stack application, for a leader in lighting and building technology.',
-        'Analyzed and optimized enterprise datasets with millions of records.',
+        'Built Component Explorer, a parts-intelligence app that lets Sourcing, Design, Manufacturing and data science teams trace where parts are used, explode and implode BOMs, and rank high-value swap targets, surfacing multimillion-dollar annual savings.',
+        'Built agentic AI systems that automate takeoff analysis for market intelligence and turn tickets into pull requests.',
+        'Optimized and refactored 20B+ rows into a medallion (bronze, silver, gold) architecture of governed, query-ready tables.',
       ],
     },
     {
