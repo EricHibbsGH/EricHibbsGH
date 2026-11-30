@@ -4789,3 +4789,96 @@ kbd {
     flex-wrap: wrap;
   }
 }
+
+/* Resume on phones: a visible cue that the page opens full size. */
+.resume-tap {
+  display: none;
+}
+@media (max-width: 760px), (pointer: coarse) {
+  .resume-pdf {
+    position: relative;
+  }
+  .resume-tap {
+    position: absolute;
+    left: 50%;
+    bottom: 14px;
+    transform: translateX(-50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 14px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: #fff;
+    font-size: 0.82rem;
+    white-space: nowrap;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    pointer-events: none;
+  }
+  .resume-tap .icon {
+    width: 15px;
+    height: 15px;
+  }
+}
+
+/* Projects on phones: thumbnail beside the title instead of a tall banner. */
+@media (max-width: 760px) {
+  .gh-intro {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .project-grid {
+    gap: 12px;
+  }
+  .project-card {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto auto;
+    grid-template-areas:
+      'thumb title'
+      'thumb tags'
+      'desc desc'
+      'actions actions';
+    column-gap: 12px;
+  }
+  .project-thumb {
+    grid-area: thumb;
+    align-self: start;
+    aspect-ratio: 4 / 3;
+    margin: 14px 0 0 14px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+  }
+  .project-body {
+    display: contents;
+  }
+  .project-title {
+    grid-area: title;
+    margin: 0;
+    padding: 14px 14px 6px 0;
+    font-size: 1rem;
+    line-height: 1.25;
+  }
+  .project-card .tags {
+    grid-area: tags;
+    align-self: start;
+    margin: 0;
+    padding-right: 14px;
+  }
+  .project-desc {
+    grid-area: desc;
+    margin: 0;
+    padding: 12px 14px 0;
+    font-size: 0.88rem;
+    line-height: 1.5;
+  }
+  .project-actions {
+    grid-area: actions;
+    padding: 12px 14px 14px;
+  }
+  .project-actions .btn {
+    height: 42px;
+  }
+}

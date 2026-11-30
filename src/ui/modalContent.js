@@ -85,6 +85,8 @@ function renderResume() {
   const url = safeUrl(r.pdfUrl);
   const page = el('div', { class: 'resume-pdf' });
   if (url) mountPdfPage(page, url, { title: `${r.name} resume` });
+  // Phones: the fitted page is too small to read, so say how to open it.
+  page.append(el('span', { class: 'resume-tap', 'aria-hidden': 'true' }, icon('external'), 'Tap the page to read it full size'));
 
   return el(
     'div',

@@ -22,7 +22,9 @@ animateFavicon();
 const INTERACT_DISTANCE = 3.0; // metres — shows the "[E] VIEW …" prompt
 const FOCUS_DISTANCE = 4.6; // metres — camera starts framing the artwork
 const VIEW_DISTANCE = 3.4; // metres — stop this close to a painting and the camera turns to face it
-const SPAWN = new THREE.Vector3(0, 0, 8);
+// Far enough from the front wall for the full camera distance, and off to the
+// side so the bench isn't lined up behind the figure.
+const SPAWN = new THREE.Vector3(-1.8, 0, 5.2);
 const SEAT_DISTANCE = 1.4; // metres — shows the "Sit down" prompt
 
 const canvas = document.getElementById('scene');
@@ -60,13 +62,17 @@ const hud = new Hud({
   exhibits,
   contactHref: resume.contact.find((c) => c.href.startsWith('mailto:'))?.href ?? '',
   resumeUrl: resume.pdfUrl,
-  onTravel: (id) => travelTo(id),
+  // Picking an exhibit in the top bar walks there and opens it.
+  onTravel: (id) => travelTo(id).then((arrived) => arrived && interact(id)),
   onInteract: () => interact(),
 });
 
 setupSoundPanel({ button: document.getElementById('btn-mute'), panel: document.getElementById('sound-panel'), audio });
 
-const guide = new Guide({ exhibits, hud });
+// One teacher at a time: the tips card first, then the look-around notice.
+const guide = new Guide({ exhibits, hud, onCoachDone: () => lookToast.queue() });
+// The tips card covers the basics, so the full controls list waits behind its button.
+if (guide.coaching) hud.setLegendVisible(false);
 
 const modals = new ModalManager(document.getElementById('modal-root'), {
   exhibits,
@@ -87,6 +93,7 @@ const modals = new ModalManager(document.getElementById('modal-root'), {
     hud.setActive(null);
     document.documentElement.classList.remove('has-modal');
     setHash('');
+    if (lookToast.pending) lookToast.queue();
   },
 });
 
@@ -209,11 +216,21 @@ const lookToast = {
   el: document.getElementById('hud-look-toast'),
   timer: 0,
   done: false,
+  pending: false,
+  queue() {
+    this.pending = false;
+    if (!this.done) setTimeout(() => this.show(), 700);
+  },
   show() {
-    if (this.done || !world || modals.isOpen) return;
+    if (this.done || !world) return;
     // On touch screens the coach card already teaches looking around.
     if (document.documentElement.classList.contains('is-touch')) {
       this.done = true;
+      return;
+    }
+    // Wait for the tips card to finish, and never cover an open exhibit.
+    if (guide.coaching || modals.isOpen) {
+      this.pending = !guide.coaching;
       return;
     }
     this.el.classList.add('is-visible');

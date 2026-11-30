@@ -45,9 +45,10 @@ const COACH_STEPS = IS_TOUCH
  *  - visited tracking (ticks in Quick Travel and on the mini-map).
  */
 export class Guide {
-  constructor({ exhibits, hud }) {
+  constructor({ exhibits, hud, onCoachDone }) {
     this.exhibits = exhibits;
     this.hud = hud;
+    this.onCoachDone = onCoachDone;
     // Ticks belong to this visit only, so a returning visitor starts fresh.
     this.visited = new Set();
     try {
@@ -91,10 +92,17 @@ export class Guide {
     if (this.step < COACH_STEPS.length) this.#finishCoach();
   }
 
+  /** True while the first-visit tips card is still showing. */
+  get coaching() {
+    return this.step < COACH_STEPS.length;
+  }
+
   #finishCoach() {
+    const was = this.coaching;
     this.step = COACH_STEPS.length;
     save(ONBOARD_KEY, true);
     this.#renderCoach();
+    if (was) this.onCoachDone?.();
   }
 
   #renderCoach() {
