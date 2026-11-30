@@ -247,13 +247,27 @@ function renderPaper() {
         )
       : null;
 
+  // Phones read top to bottom: the plain summary, numbers and links come
+  // first; the full abstract and citation fold away until asked for.
+  const phone = matchMedia('(max-width: 760px)').matches;
+  const section = (id, label, ...content) => el('section', { class: `paper-sec paper-sec--${id}` }, sectionLabel(label), ...content);
+  const fold = (id, label, ...content) =>
+    phone
+      ? el(
+          'details',
+          { class: `paper-sec paper-sec--${id} paper-fold` },
+          el('summary', { class: 'section-label' }, label, el('span', { class: 'paper-fold-icon', 'aria-hidden': 'true' })),
+          ...content,
+        )
+      : section(id, label, ...content);
+
   return el(
     'article',
     { class: 'paper' },
     el(
       'header',
       { class: 'paper-head' },
-      el('p', { class: 'paper-venue' }, el('span', { class: 'badge' }, p.status), ` ${p.venueShort}`),
+      el('p', { class: 'paper-venue' }, el('span', { class: 'badge' }, p.status), ' ', el('span', { class: 'paper-venue-meta' }, p.venueShort)),
       el('h3', { class: 'paper-title' }, p.title),
       el('p', { class: 'paper-authors' }, p.authors.join(', ')),
     ),
@@ -263,34 +277,41 @@ function renderPaper() {
       el(
         'div',
         { class: 'paper-main' },
-        sectionLabel('Abstract'),
-        el('p', { class: 'paper-abstract' }, p.abstract),
-        sectionLabel('Key Contributions'),
-        el('ol', { class: 'contributions' }, p.contributions.map((c) => el('li', {}, c))),
-        preview ? sectionLabel('Preview') : null,
-        preview,
+        section(
+          'summary',
+          'In short',
+          el('dl', { class: 'paper-summary' }, p.summary.map((s) => el('div', {}, el('dt', {}, s.label), el('dd', {}, s.text)))),
+        ),
+        fold('abstract', phone ? 'Full abstract' : 'Abstract', el('p', { class: 'paper-abstract' }, p.abstract)),
+        preview && !phone ? section('preview', 'Preview', preview) : null,
       ),
       el(
         'aside',
         { class: 'paper-side' },
-        sectionLabel('At a Glance'),
-        el(
-          'dl',
-          { class: 'stats' },
-          p.highlights.map((h) => el('div', { class: 'stat' }, el('dt', {}, h.label), el('dd', {}, h.value))),
-        ),
-        sectionLabel('Citation'),
-        el(
-          'div',
-          { class: 'citation' },
-          el('div', { class: 'citation-bar' }, el('div', { class: 'segmented', role: 'group', 'aria-label': 'Citation format' }, formatButtons), copyBtn),
-          pre,
+        section(
+          'glance',
+          'At a Glance',
+          el(
+            'dl',
+            { class: 'stats' },
+            p.highlights.map((h) => el('div', { class: 'stat' }, el('dt', {}, h.label), el('dd', {}, h.value))),
+          ),
         ),
         el(
           'div',
-          { class: 'modal-actions modal-actions--stack' },
+          { class: 'paper-sec paper-sec--actions modal-actions modal-actions--stack' },
           buttonLink(p.url, 'Read Full Paper', { primary: true, iconName: 'read' }),
-          buttonLink(p.pdfUrl, 'Download', { download: true, iconName: 'download' }),
+          buttonLink(p.pdfUrl, 'Download PDF', { download: true, iconName: 'download' }),
+        ),
+        fold(
+          'cite',
+          phone ? 'Cite this paper' : 'Citation',
+          el(
+            'div',
+            { class: 'citation' },
+            el('div', { class: 'citation-bar' }, el('div', { class: 'segmented', role: 'group', 'aria-label': 'Citation format' }, formatButtons), copyBtn),
+            pre,
+          ),
         ),
       ),
     ),

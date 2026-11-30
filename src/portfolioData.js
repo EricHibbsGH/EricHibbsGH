@@ -237,7 +237,7 @@ export const paper = {
   title: 'Speeding Up LLM Reinforcement Learning with Idle GPU Time: An Independent Code Audit of TLT',
   authors: ['Eric Hibbs'],
   venue: 'Independent research paper',
-  venueShort: 'Independent code audit of TLT (ASPLOS ’26) · IEEE format · 2026',
+  venueShort: 'IEEE format · 12 pages · 2026',
   year: '2026',
   pages: '',
   doi: '',
@@ -252,10 +252,11 @@ export const paper = {
     'We traced eleven of its mechanisms to specific lines of the released code and found five places where the code differs from the paper; most importantly, online draft-model training ships switched off. ' +
     'A small test of that training code shows that, under the pinned library versions, each token can see later tokens and other packed examples. ' +
     'Using Amdahl’s law, we show the reported end-to-end gains imply a 1.9–2.6× rollout speedup, which matches the rollout speedups measured directly, and we turn the findings into deployment guidance.',
-  contributions: [
-    'A 12-page IEEE-format code audit of TLT, an ASPLOS ’26 method that speeds up reasoning-model RL training 1.7–2.1× without changing results.',
-    'Traced 11 mechanisms to exact lines in the released code and found 5 gaps between code and paper, including a core feature shipped disabled.',
-    'Showed with Amdahl’s law that the gains imply a 1.9–2.6× faster rollout, then wrote deployment guidance on cost, setup and monitoring.',
+  // Plain-language version of the abstract, shown first.
+  summary: [
+    { label: 'The problem', text: 'Training a reasoning AI model with reinforcement learning is slow: each round waits on a few very long answers while most GPUs sit idle.' },
+    { label: 'What I did', text: 'Audited TLT (ASPLOS ’26), which puts that idle time to work and reports 1.7–2.1× faster training, by tracing 11 of its mechanisms to the exact lines of its released code.' },
+    { label: 'What I found', text: '5 places where the code differs from the paper, most importantly a core feature that ships switched off, plus guidance for teams deploying it.' },
   ],
   highlights: [
     { value: '1.7–2.1×', label: 'Training speed-up analyzed' },
