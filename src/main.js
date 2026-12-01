@@ -16,8 +16,6 @@ import { ModalManager } from './ui/modals.js';
 import { setupTouchControls } from './ui/touchControls.js';
 import { GalleryAudio } from './audio/galleryAudio.js';
 import { Guide } from './ui/guide.js';
-import { animateFavicon } from './ui/favicon.js';
-animateFavicon();
 
 const INTERACT_DISTANCE = 3.0; // metres — shows the "[E] VIEW …" prompt
 const FOCUS_DISTANCE = 4.6; // metres — camera starts framing the artwork
