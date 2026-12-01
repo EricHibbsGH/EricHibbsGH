@@ -25,9 +25,10 @@
   h2 { font-size: 11pt; font-weight: 700; letter-spacing: .2pt; border-bottom: 1pt solid #111; padding-bottom: 1pt; margin-bottom: 3pt; }
   .item { margin-top: var(--gap-item); break-inside: avoid; }
   .item:first-of-type { margin-top: 0; }
-  .row { display: flex; justify-content: space-between; gap: 12pt; }
-  .row .when { white-space: nowrap; }
-  .when i { font-style: normal; color: #555; padding: 0 4pt; }
+  .row > div { display: inline; }
+  .row .when { color: #555; white-space: nowrap; }
+  .row .when::before { content: '|'; padding: 0 5pt; color: #999; }
+  .when i { font-style: normal; color: #999; padding: 0 5pt; }
   b { font-weight: 700; }
   ul { list-style: none; }
   li { position: relative; padding-left: 9pt; }
