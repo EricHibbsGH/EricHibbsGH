@@ -10,7 +10,7 @@
   @page { size: letter; margin: 0.38in 0.42in; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  :root { --fs: 9.7pt; --lh: 12pt; --gap-sec: 11pt; --gap-item: 6.5pt; }
+  :root { --fs: 8.5pt; --lh: 10.51pt; --gap-sec: 8pt; --gap-item: 4pt; }
   body { font: var(--fs)/var(--lh) 'Resume Sans', sans-serif; color: #111; }
   a { color: inherit; text-decoration: none; }
 
@@ -25,15 +25,17 @@
   h2 { font-size: 11pt; font-weight: 700; letter-spacing: .2pt; border-bottom: 1pt solid #111; padding-bottom: 1pt; margin-bottom: 3pt; }
   .item { margin-top: var(--gap-item); break-inside: avoid; }
   .item:first-of-type { margin-top: 0; }
-  .row { display: flex; justify-content: space-between; gap: 12pt; }
-  .row .when { white-space: nowrap; }
-  .when i { font-style: normal; color: #555; padding: 0 4pt; }
+  /* Dates live in their own right-hand column; nothing runs beneath them. */
+  .item { position: relative; padding-right: var(--col, 11.8em); }
+  section:nth-of-type(4) .item { --col: 14.6em; }
+  .row .when { position: absolute; top: 0; right: 0; text-align: right; white-space: nowrap; color: #333; }
+  .when i { display: block; height: 0; overflow: hidden; }
   b { font-weight: 700; }
   ul { list-style: none; }
   li { position: relative; padding-left: 9pt; }
   li::before { content: ''; position: absolute; left: 1.5pt; top: .48em; width: 3pt; height: 3pt; border-radius: 50%; background: #111; }
   .link { font-style: italic; margin-top: 1pt; display: inline-block; }
-  .link + small { font-size: 9.4pt; }
+  .link + small { font-size: .97em; }
   p.profile { text-align: justify; }
 
   .skill-lines div { margin-top: 0; }
@@ -55,7 +57,7 @@
 
 <section>
   <h2>Profile</h2>
-  <p class="profile">Product owner who builds. I take products from customer problem to shipped software: I co-founded a tech-enabled services company approaching $20K in monthly recurring revenue, and at Acuity I built data and agentic AI products that surfaced substantial annual savings. I pair product management experience and a design degree from Pitt with hands-on Python and JavaScript.</p>
+  <p class="profile">Product designer and developer who takes products from customer problem to shipped software. I design in Figma, build in Python and JavaScript, and have shipped data and agentic AI products that surfaced substantial annual savings. I bring product management experience and a design degree from Pitt.</p>
 </section>
 
 <section>
